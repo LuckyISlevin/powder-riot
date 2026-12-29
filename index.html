@@ -1,1 +1,78 @@
-<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Powder Riot</title><body style="background:#120a2a;color:#fff;font:600 24px system-ui;display:grid;place-items:center;height:100vh;margin:0">Powder Riot wird gerade gebaut.</body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Powder Riot – Arcade-Snowboarding im Browser</title>
+<meta name="description" content="Snowboard-Arcade mit völlig unmöglichen Über-Tricks. Läuft direkt im Browser, mit Tastatur, Gamepad oder Touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#180d33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Powder Riot">
+<meta property="og:title" content="Powder Riot">
+<meta property="og:description" content="Snowboard-Arcade mit völlig unmöglichen Über-Tricks.">
+<meta property="og:image" content="https://luckyislevin.github.io/powder-riot/icons/vorschau.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="bild" aria-label="Spielansicht"></canvas>
+
+<div id="hud" hidden>
+  <div class="links"><div id="platz"></div><div id="punkte">0</div><div id="zeit">0:00</div></div>
+  <div class="mitte">
+    <div id="gaudi" aria-label="Gaudi-Buchstaben"><b>G</b><b>A</b><b>U</b><b>D</b><b>I</b></div>
+    <div id="meter"><i></i></div><div id="meterinfo"></div>
+  </div>
+  <button id="pauseknopf" aria-label="Pause"><i></i><i></i></button>
+  <div id="tempo"><span>0</span> km/h</div>
+  <div id="weg"><i></i></div>
+  <div id="flug"></div>
+  <div id="meldung" aria-live="polite"></div>
+  <div id="gross"></div>
+  <div id="touch">
+    <div id="lenkfeld"></div><div id="stick"><i></i></div>
+    <button data-taste="griff" tabindex="-1">Griff</button>
+    <button data-taste="boost" tabindex="-1">Boost</button>
+    <button data-taste="sprung" tabindex="-1">Sprung</button>
+  </div>
+</div>
+
+<main id="menue" hidden>
+  <h1>Powder Riot</h1>
+  <form id="wahl">
+    <fieldset id="strecken"><legend>Berg</legend></fieldset>
+    <fieldset id="fahrer"><legend>Fahrer</legend></fieldset>
+    <fieldset id="modi"><legend>Modus</legend>
+      <label><input type="radio" name="modus" value="rennen" checked><span><b>Rennen</b><small>Gegen fünf Gegner ins Tal</small></span></label>
+      <label><input type="radio" name="modus" value="show"><span><b>Trickjagd</b><small>Allein, Punkte für Medaillen</small></span></label>
+    </fieldset>
+    <div class="los"><button type="submit" id="start">Ab ins Tal</button><button type="button" id="hilfeknopf">Steuerung</button><button type="button" id="tonknopf" aria-pressed="true">Ton an</button><button type="button" id="grafikknopf">Grafik: Auto</button></div>
+  </form>
+</main>
+
+<dialog id="pause"><h2>Pause</h2><div class="los"><button id="weiter">Weiter</button><button id="neu">Neu starten</button><button id="insmenue">Zum Menü</button></div></dialog>
+<dialog id="ergebnis"><h2></h2><p id="ezeile"></p><dl></dl><div class="los"><button id="nochmal">Nochmal</button><button id="fertigmenue">Zum Menü</button></div></dialog>
+<dialog id="hilfe">
+  <h2>So geht’s</h2>
+  <div class="scroll"><table>
+    <tr><th></th><th>Tastatur</th><th>Touch</th><th>Gamepad</th></tr>
+    <tr><th>Lenken, in der Luft drehen</th><td>← → / A D</td><td>linke Hälfte ziehen</td><td>Stick</td></tr>
+    <tr><th>Ducken oder bremsen, in der Luft Salto</th><td>↑ ↓ / W S</td><td>linke Hälfte ziehen</td><td>Stick</td></tr>
+    <tr><th>Sprung: halten, an der Kante loslassen</th><td>Leertaste</td><td>Sprung</td><td>A / ✕</td></tr>
+    <tr><th>Griff, mit Richtung ein anderer</th><td>J / E</td><td>Griff</td><td>B, Y, L1, R1</td></tr>
+    <tr><th>Boost, in der Luft Über-Trick</th><td>Umschalt / K</td><td>Boost</td><td>X / □, R2</td></tr>
+  </table></div>
+  <p>Tricks füllen die Leiste. Ist sie voll, sind für eine Weile <b>Über-Tricks</b> frei: in der Luft Boost drücken, mit Richtung kommt ein anderer. Jeder gestandene Über-Trick bringt einen Buchstaben. Mit <b>GAUDI</b> gibt es Vollgas bis ins Ziel.</p>
+  <p>Vor der Landung Richtung loslassen, dann richtet sich das Brett von selbst aus.</p>
+  <div class="los"><button id="hilfezu">Verstanden</button></div>
+</dialog>
+<div id="laden"><p>Berg wird beschneit …</p></div>
+<script type="module" src="js/spiel.js"></script>
+<noscript>Powder Riot braucht JavaScript und WebGL 2.</noscript>
+</body>
+</html>

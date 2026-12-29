@@ -1,0 +1,85 @@
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(../fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+:root{--tinte:#180d33;--weiss:#fff;--gelb:#ffd91f;--pink:#ff2f6d;--cyan:#38e0ff;--l:max(16px,env(safe-area-inset-left));--r:max(16px,env(safe-area-inset-right));--o:max(12px,env(safe-area-inset-top));--u:max(14px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--tinte);color:var(--weiss);font:600 17px/1.35 "Barlow Condensed",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#bild{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,b,legend,.los button,#hud{font-weight:800;font-style:italic}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* Menü */
+#menue{position:fixed;inset:0;overflow-y:auto;padding:var(--o) var(--r) var(--u) var(--l);display:flex;flex-direction:column;justify-content:safe center;background:linear-gradient(90deg,#180d33e6 0,#180d33b8 min(46%,560px),#180d3300 min(75%,900px))}
+h1{font-size:clamp(52px,min(11vw,19vh),132px);line-height:.82;color:var(--gelb);transform:skewY(-3deg);transform-origin:0 0;margin:.22em 0 .2em;text-shadow:.045em .045em 0 var(--pink);max-width:5em}
+form{width:min(100%,600px);display:grid;gap:12px}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#modi{grid-template-columns:repeat(2,minmax(0,1fr))}
+legend{font-size:20px;padding:0 0 3px}
+label{position:relative;display:block;cursor:pointer}
+label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+label span{display:block;height:100%;min-height:46px;padding:7px 11px 8px;background:#2d1c5ce0;border-left:6px solid var(--f,#6d56b8)}
+label b{display:block;font-size:21px;line-height:1.1}
+label small{display:block;font-size:15px;line-height:1.2;color:#dcd3f7;margin-top:2px}
+label input:checked+span{background:var(--weiss);color:var(--tinte)}
+label input:checked+span small{color:#4a3a78}
+label input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+label:hover input:not(:checked)+span{background:#443080}
+.los{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.los button{min-height:48px;padding:6px 16px;font-size:20px;background:#2d1c5ce0;color:#fff}
+.los button:first-child{background:var(--pink);font-size:29px;padding:6px 30px;color:#fff;text-shadow:0 1px 3px #6b0028}
+.los button:hover{filter:brightness(1.18)}
+
+dialog{position:fixed;inset:0;margin:auto;width:min(94vw,620px);max-height:92vh;overflow:auto;border:0;padding:22px 26px 24px;background:var(--tinte);color:#fff;border-top:9px solid var(--pink)}
+dialog::backdrop{background:#0b051ca8}
+h2{font-size:52px;line-height:.95;color:var(--gelb);margin-bottom:10px}
+dialog p{font-size:19px;margin:0 0 12px}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 18px;font-size:20px;margin:0 0 16px}
+dd{margin:0;text-align:right;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:17px;text-align:left}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #4a3a78;vertical-align:top;font-weight:600}
+tr:first-child th{color:var(--gelb)}
+
+/* Anzeige */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 0 #180d33b0,0 0 10px #180d3370}
+.links{position:absolute;left:var(--l);top:var(--o);line-height:1}
+#platz{font-size:clamp(44px,9vh,76px);color:var(--gelb)}#platz small{font-size:.45em;color:#fff}
+#punkte{font-size:clamp(26px,5vh,40px);font-variant-numeric:tabular-nums}
+#zeit{font-size:20px;font-variant-numeric:tabular-nums}
+.mitte{position:absolute;left:50%;top:var(--o);transform:translateX(-50%);width:min(38vw,380px);text-align:center}
+#gaudi{display:flex;justify-content:center;gap:.16em;font-size:clamp(25px,5.6vh,44px);line-height:1}
+#gaudi b{color:#ffffff59;transition:color .2s}
+#gaudi b.an{color:var(--gelb);animation:huepf .5s}
+#gaudi.voll b{color:var(--pink);animation:huepf .5s infinite alternate}
+#meter{height:13px;background:#180d33b8;transform:skewX(-14deg);margin-top:3px;overflow:hidden}
+#meter i{display:block;height:100%;background:var(--cyan);transform-origin:0 0;transform:scaleX(0)}
+#meter.bereit i{background:var(--pink)}
+#meterinfo{font-size:19px;min-height:26px;color:var(--gelb)}
+#tempo{position:absolute;right:var(--r);bottom:var(--u);font-size:22px}#tempo span{font-size:clamp(40px,9vh,72px);font-variant-numeric:tabular-nums}
+#weg{position:absolute;left:0;right:0;bottom:0;height:5px;background:#180d3380}#weg i{display:block;height:100%;background:var(--gelb);transform-origin:0 0;transform:scaleX(0)}
+#flug{position:absolute;left:0;right:0;top:27%;text-align:center;font-size:clamp(22px,4.6vh,36px)}
+#meldung{position:absolute;left:12px;right:12px;bottom:17%;text-align:center;font-size:clamp(25px,5.6vh,46px);line-height:1.02;text-wrap:balance}
+#meldung div{animation:rein .25s cubic-bezier(.2,1.6,.4,1)}#meldung strong{display:block;color:var(--gelb);font-size:1.25em;font-variant-numeric:tabular-nums}#meldung .schlecht strong{color:var(--pink)}
+#gross{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:clamp(64px,20vh,190px);line-height:.85;color:var(--gelb)}#gross span{animation:wumm 1.1s both}
+#pauseknopf{position:absolute;right:var(--r);top:var(--o);width:48px;height:48px;pointer-events:auto;background:#180d3399;display:flex;gap:6px;align-items:center;justify-content:center}#pauseknopf i{width:6px;height:20px;background:#fff}
+#touch{display:none}
+.touch #touch{display:block}
+#lenkfeld{position:absolute;left:0;bottom:0;width:50%;height:78%;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:0;top:0;width:0;height:0;opacity:0}#stick.an{opacity:1}
+#stick::before{content:"";position:absolute;width:128px;height:128px;left:-64px;top:-64px;border:3px solid #ffffff80;border-radius:50%}#stick i{position:absolute;width:56px;height:56px;left:-28px;top:-28px;border-radius:50%;background:#ffffffc0}
+#touch button{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;width:84px;height:84px;font-size:20px;background:#180d3399;border:3px solid #ffffffb0;color:#fff}
+#touch button.an{background:#fff;color:var(--tinte);text-shadow:none}
+#touch [data-taste=sprung]{right:calc(var(--r) + 6px);bottom:calc(var(--u) + 14px);width:104px;height:104px;font-size:24px}
+#touch [data-taste=boost]{right:calc(var(--r) + 118px);bottom:calc(var(--u) + 4px)}
+#touch [data-taste=griff]{right:calc(var(--r) + 30px);bottom:calc(var(--u) + 126px)}
+#touch [data-taste=boost].bereit{background:var(--pink);border-color:var(--gelb)}
+.touch #tempo{right:auto;left:var(--l);bottom:calc(var(--u) + 2px);font-size:18px}.touch #tempo span{font-size:34px}
+.touch #meldung{bottom:auto;top:35%}
+#laden{position:fixed;inset:0;display:grid;place-items:center;background:var(--tinte);font-size:26px;transition:opacity .35s}#laden.weg{opacity:0;pointer-events:none}#laden.halb{background:#180d33b0}
+@keyframes huepf{50%{transform:translateY(-22%) scale(1.25)}}
+@keyframes rein{from{transform:scale(.5);opacity:0}}
+@keyframes wumm{0%{transform:scale(2.4);opacity:0}18%{transform:none;opacity:1}75%{opacity:1}100%{opacity:0;transform:scale(.92)}}
+@media (max-height:560px) and (orientation:landscape){#menue{justify-content:flex-start}h1{font-size:46px;max-width:none;margin:.15em 0 .25em}form{gap:7px 14px;width:min(100%,780px);grid-template-columns:3fr 2fr}#strecken{order:0}#modi{order:1}#fahrer{order:2;grid-column:1/-1}form .los{order:3;grid-column:1/-1}label small{display:none}label span{min-height:44px;padding:9px 10px}legend{font-size:17px;padding:0}h2{font-size:38px}}
+@media (max-width:600px){#menue{background:linear-gradient(0deg,#180d33e6 55%,#180d3300);justify-content:flex-end}#strecken small,#fahrer small{display:none}label b{font-size:19px}.mitte{top:calc(var(--o) + 122px);width:62vw}.los button{padding:6px 12px;font-size:18px}dialog{padding:18px}#flug{top:32%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}#gross span{animation:none}}
